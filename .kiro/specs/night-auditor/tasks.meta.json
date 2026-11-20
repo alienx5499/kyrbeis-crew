@@ -1,0 +1,292 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Write the failing backend tests": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936498947
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936509535
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936797696
+      }
+    ],
+    "1.2 Implement the backend": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936498971
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936809554
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937161111
+      }
+    ],
+    "2.1 Write the failing UI tests": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936498990
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936510326
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936802385
+      }
+    ],
+    "2.2 Implement the page and build": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499014
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936809582
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937162582
+      }
+    ],
+    "3.1 Write the failing installer tests": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499033
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936511095
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936802635
+      }
+    ],
+    "3.2 Implement the installer": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499051
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936810337
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937159540
+      }
+    ],
+    "4.1 Write the failing manifest checks": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499073
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936511822
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936802660
+      }
+    ],
+    "4.2 Implement the manifest check script": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499091
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936810840
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937161880
+      }
+    ],
+    "4.3 Write the manifest, agent, skill and cron": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499109
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937453281
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937527062
+      }
+    ],
+    "5.1 Write the failing icon test": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499132
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936512255
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936802687
+      }
+    ],
+    "5.2 Make the icon": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499150
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937169959
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937448756
+      }
+    ],
+    "6.1 Write the failing README and LICENSE tests": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499169
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936802721
+      },
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937160270
+      }
+    ],
+    "6.2 Write README.md and LICENSE": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499186
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937453881
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937527741
+      }
+    ],
+    "7. Checkpoint before Final checks": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499209
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937531338
+      },
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937575218
+      }
+    ],
+    "8. Final checks": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794936499225
+      }
+    ],
+    "3. Installer (shell)": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937159566
+      }
+    ],
+    "1. Backend (Python, standard library, pytest and Hypothesis)": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937161133
+      }
+    ],
+    "2. Status page (TypeScript, React, vitest, fast-check)": [
+      {
+        "executionId": "774a5beb-2916-4902-9cfe-bd7eb42a8836",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937162603
+      }
+    ],
+    "5. Icon": [
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937448787
+      }
+    ],
+    "4. Manifest, agent, skill, cron": [
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937527085
+      }
+    ],
+    "6. README and LICENSE": [
+      {
+        "executionId": "9b96f3dc-7f5d-459f-85a3-81f3dd1e13c5",
+        "chatSessionId": "sess_38a5a06a-0dc7-4313-9cff-8b23bb65c9ca",
+        "timestamp": 1794937527761
+      }
+    ]
+  }
+}

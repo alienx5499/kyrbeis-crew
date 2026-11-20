@@ -1,0 +1,16 @@
+{
+  "name": "kyrbeis-crew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": { "node": ">=26 <27" },
+  "scripts": {
+    "test": "node --test backend/ scripts/ tests/ && pnpm -C ui test",
+    "build": "pnpm -C ui build",
+    "check": "node scripts/check-manifest.mjs app.json"
+  },
+  "devDependencies": {
+    "fast-check": "4.10.2"
+  }
+}

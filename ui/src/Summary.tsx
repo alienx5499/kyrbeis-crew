@@ -1,24 +1,6 @@
-import { night } from "./theme";
 import type { LedgerStatus } from "./types";
 
-type Tone = "neutral" | "green" | "red";
-
-const TONE: Record<Tone, string> = { neutral: night.text, green: night.green, red: night.red };
-
-function Stat({ id, label, value, tone }: { id: string; label: string; value: string; tone: Tone }) {
-  return (
-    <div data-testid={id} data-tone={tone} className="flex flex-col gap-1 border-l-2 pl-3" style={{ borderColor: `${night.amber}55` }}>
-      <span className="text-[11px] uppercase tracking-wider" style={{ color: night.muted }}>
-        {label}
-      </span>
-      <span className="font-mono text-xl font-semibold tabular-nums" style={{ color: TONE[tone] }}>
-        {value}
-      </span>
-    </div>
-  );
-}
-
-/** Ledgers watched, open findings and the time of the newest check, in UTC. Sits on the ink band. */
+/** One quiet line: ledgers watched, open findings, newest check in UTC. */
 export function Summary({ ledgers }: { ledgers: LedgerStatus[] }) {
   const open = ledgers.filter((s) => s.latest !== null && !s.latest.clean).length;
   const newest = ledgers
@@ -28,10 +10,16 @@ export function Summary({ ledgers }: { ledgers: LedgerStatus[] }) {
     .at(-1);
   const last = newest === undefined ? "none yet" : `${newest.slice(5, 10)} ${newest.slice(11, 16)} UTC`;
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <Stat id="stat-ledgers" label="Ledgers watched" value={String(ledgers.length)} tone="neutral" />
-      <Stat id="stat-open" label="Open findings" value={String(open)} tone={open > 0 ? "red" : "green"} />
-      <Stat id="stat-last" label="Last check" value={last} tone="neutral" />
-    </div>
+    <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted tabular-nums">
+      <span data-testid="stat-ledgers" data-tone="neutral">
+        {ledgers.length} {ledgers.length === 1 ? "ledger" : "ledgers"}
+      </span>
+      <span data-testid="stat-open" data-tone={open > 0 ? "red" : "green"} className={open > 0 ? "text-danger" : undefined}>
+        {open} open {open === 1 ? "finding" : "findings"}
+      </span>
+      <span data-testid="stat-last" data-tone="neutral">
+        Last check {last}
+      </span>
+    </p>
   );
 }

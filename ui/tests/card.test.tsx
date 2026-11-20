@@ -62,4 +62,14 @@ describe("status page cards", () => {
     await screen.findAllByTestId("ledger-card");
     expect(container.textContent ?? "").not.toMatch(/prevent|immutab|tamper-proof|unhackable/i);
   });
+
+  it("keeps the incident note folded until asked", async () => {
+    serve([findingResult("beta", 1, "seq 1 changed")]);
+    await mount();
+    const note = await screen.findByTestId("incident-note");
+    const fold = note.closest("details");
+    expect(fold).not.toBeNull();
+    expect(fold?.open).toBe(false);
+    expect(fold?.querySelector("summary")?.textContent).toBe("Show details");
+  });
 });

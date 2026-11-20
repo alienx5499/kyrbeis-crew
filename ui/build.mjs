@@ -22,6 +22,8 @@ export async function run() {
     platform: "browser",
     jsx: "automatic",
     external: externals,
+    // The logo ships inside the bundle: the host serves only dist/index.mjs.
+    loader: { ".png": "dataurl" },
   });
 }
 

@@ -4,3 +4,8 @@ declare module "@kirocrew/app-sdk" {
   export function useNavBadge(): (count: number) => void;
   export function useChatLauncher(): (agent: string, ...rest: unknown[]) => void;
 }
+
+declare module "*.png" {
+  const src: string;
+  export default src;
+}

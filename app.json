@@ -1,0 +1,65 @@
+{
+  "name": "kyrbeis-crew",
+  "version": "0.1.0",
+  "displayName": "Kyrbeis Night Auditor",
+  "description": "Re-verifies Kyrbeis ledgers on a schedule and alerts once, with proof, when a stored row no longer matches the ledger. Read-only.",
+  "author": "alienx5499",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.12.2",
+  "tags": ["ledger", "audit", "tamper-evidence", "verification"],
+  "repo": "kyrbeis-crew",
+  "iconPath": "assets/icon.png",
+  "highlights": [
+    "Re-verifies every configured Kyrbeis ledger on a schedule",
+    "Alerts once per new finding, with the inclusion proof and the changed seq",
+    "Read-only: it holds no write token"
+  ],
+  "platform": { "os": ["macos", "linux"] },
+  "agents": ["agents/kyrbeis-auditor.json"],
+  "skills": ["skills/kyrbeis-audit"],
+  "mcpServers": {
+    "kyrbeis": {
+      "command": "kyrbeis-mcp",
+      "args": [],
+      "env": { "KYRBEIS_API_URL": "http://localhost:8080" }
+    }
+  },
+  "permissions": {
+    "api": ["/api/apps/kyrbeis-crew"],
+    "cron": true
+  },
+  "crons": [
+    {
+      "name": "kyrbeis-verify",
+      "every": 21600,
+      "agent": "kyrbeis-auditor",
+      "enabled": false,
+      "silent": true,
+      "message": "Follow the kyrbeis-audit skill for every configured ledger. Read the ledger list from the app config of kyrbeis-crew."
+    }
+  ],
+  "backend": {
+    "type": "node",
+    "entryPoint": "backend/server.mjs",
+    "port": "auto",
+    "healthCheck": "/health",
+    "routes": "/api/apps/kyrbeis-crew"
+  },
+  "ui": {
+    "entry": "ui/dist/index.mjs",
+    "pages": [{ "route": "/apps/kyrbeis-crew", "label": "Night Auditor", "icon": "ShieldCheck" }]
+  },
+  "setup": {
+    "onInstall": "bash scripts/install.sh",
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "ledgers": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+          "description": "Names of the ledgers to verify on each run."
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,12 @@
   "author": "alienx5499",
   "license": "MIT",
   "minKiroCrewVersion": "0.12.2",
-  "tags": ["ledger", "audit", "tamper-evidence", "verification"],
+  "tags": [
+    "ledger",
+    "audit",
+    "tamper-evidence",
+    "verification"
+  ],
   "repo": "kyrbeis-crew",
   "iconPath": "assets/icon.png",
   "highlights": [
@@ -14,18 +19,32 @@
     "Alerts once per new finding, with the inclusion proof and the changed seq",
     "Read-only: it holds no write token"
   ],
-  "platform": { "os": ["macos", "linux"] },
-  "agents": ["agents/kyrbeis-auditor.json"],
-  "skills": ["skills/kyrbeis-audit"],
+  "platform": {
+    "os": [
+      "macos",
+      "linux"
+    ]
+  },
+  "agents": [
+    "agents/kyrbeis-auditor.json"
+  ],
+  "skills": [
+    "skills/kyrbeis-audit"
+  ],
   "mcpServers": {
     "kyrbeis": {
       "command": "kyrbeis-mcp",
       "args": [],
-      "env": { "KYRBEIS_API_URL": "http://localhost:8080" }
+      "env": {
+        "KYRBEIS_API_URL": "http://localhost:8080"
+      }
     }
   },
   "permissions": {
-    "api": ["/api/apps/kyrbeis-crew"],
+    "api": [
+      "/api/apps/kyrbeis-crew",
+      "/apps/kyrbeis-crew/api"
+    ],
     "cron": true
   },
   "crons": [
@@ -46,8 +65,14 @@
     "routes": "/api/apps/kyrbeis-crew"
   },
   "ui": {
-    "entry": "ui/dist/index.mjs",
-    "pages": [{ "route": "/apps/kyrbeis-crew", "label": "Night Auditor", "icon": "ShieldCheck" }]
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/kyrbeis-crew",
+        "label": "Night Auditor",
+        "icon": "ShieldCheck"
+      }
+    ]
   },
   "setup": {
     "onInstall": "bash scripts/install.sh",
@@ -56,7 +81,10 @@
       "properties": {
         "ledgers": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$" },
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+          },
           "description": "Names of the ledgers to verify on each run."
         }
       }

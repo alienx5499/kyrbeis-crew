@@ -51,11 +51,13 @@ export function checkManifest(manifest, root) {
     if (("every" in cron) === ("cron_expr" in cron)) errors.push(`crons[${i}]: needs exactly one of every, cron_expr`);
     if ("enabled" in cron && typeof cron.enabled !== "boolean") errors.push(`crons[${i}]: enabled must be a boolean`);
   }
+  // Crew serves UI bundles from the app's ui/ folder, so ui paths are relative to it.
   const ui = manifest.ui ?? {};
-  if (ui.entry !== undefined) errors.push(...pathErrors("ui.entry", ui.entry, root));
+  const uiRoot = path.join(root, "ui");
+  if (ui.entry !== undefined) errors.push(...pathErrors("ui.entry", ui.entry, uiRoot));
   for (const [i, page] of (ui.pages ?? []).entries()) {
     if (!page.route || !page.label) errors.push(`ui.pages[${i}]: needs route and label`);
-    if (page.entryPoint !== undefined) errors.push(...pathErrors(`ui.pages[${i}].entryPoint`, page.entryPoint, root));
+    if (page.entryPoint !== undefined) errors.push(...pathErrors(`ui.pages[${i}].entryPoint`, page.entryPoint, uiRoot));
   }
   const backend = manifest.backend;
   if (backend !== undefined) {

@@ -50,8 +50,9 @@ app runs that verification for you on a timer.
 
 ## How the schedule works
 
-The `kyrbeis-verify` cron is an agent cron: each run starts the auditor bot, which reads the ledger
-list from the app settings, verifies each ledger and posts the result to the local backend.
+The `kyrbeis-verify` cron is an agent cron: each run starts the auditor bot, which gets the ledger
+list from the local backend (the backend reads the app settings), verifies each ledger and posts the
+result back. The only shell command the bot may run is `curl` to that loopback backend.
 
 - The default interval is 21600 seconds (six hours).
 - Each agent run spends model credits, because a model reads the tool output and writes the note. A
@@ -63,7 +64,8 @@ list from the app settings, verifies each ledger and posts the result to the loc
 ## Alerts and the finding hash
 
 Each result with findings gets a finding hash: a SHA-256 over the findings, the same whatever their
-order. The backend keeps the hash of the last alert per ledger. If the next run finds the same set,
+order. The backend computes it and decides whether to alert, in tested code rather than in the
+bot. It keeps the hash of the last alert per ledger. If the next run finds the same set,
 the result is recorded and no alert is sent; a new or changed set gets a new hash and one alert. A
 finding is announced once, not on every run.
 

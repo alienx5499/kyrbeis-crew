@@ -1,110 +1,170 @@
-# Kyrbeis Night Auditor
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/2a126fac-1adf-4213-87c2-8128c0923a0f">
+    <img src="https://github.com/user-attachments/assets/652902bc-0535-4db7-a315-08615803b48a" alt="Kyrbeis Night Auditor logo: a stone pillar with three carved lines, a chisel and an amber wax seal on its capstone" width="140" height="202">
+  </picture>
+  <br>
+  Kyrbeis Night Auditor
+</h1>
 
-A Kiro Crew app that watches your Kyrbeis ledgers while you sleep. A Crew bot re-verifies each
-ledger on a schedule, shows the result on a status page, and raises one alert, with proof, when a
-stored row no longer matches the ledger.
+<p align="center"><b>A Kiro Crew app that re-checks your Kyrbeis ledgers while you sleep.</b></p>
 
-Kyrbeis keeps history in a ledger whose digests are anchored to Bitcoin. Once a digest is
-confirmed, that history cannot be changed without being detected when the ledger is verified. This
-app runs that verification for you on a timer.
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a55bd?style=flat-square" alt="MIT license"></a></p>
 
-## What it does
+**If someone changes a stored row in your [Kyrbeis](https://github.com/alienx5499/Kyrbeis) ledger, even the database admin, Night Auditor tells you at its next check. The alert goes to whoever runs the Kiro Crew gateway, as a Crew notification (the dashboard, or a Slack DM if Crew is connected to Slack). The message carries the incident note: the ledger, the exact seq, the finding, the expected and actual values and the anchor state. You open Night Auditor to see the same note beside that ledger's last checks, look up that row's history, and press Ask the auditor to question the bot about it.**
 
-- Re-verifies each configured ledger with the `verify` tool of the Kyrbeis MCP server.
-- Records every result in a small local backend and shows the last 48 checks per ledger on a status
-  page: one card per ledger, green when intact, red with the changed seq on a finding.
-- On a new finding, calls `prove` on it and `history` on its document, writes one incident note
-  (ledger, seq, finding kind, expected and actual values, anchor state) and sends one alert.
-- Says "once confirmed" only for an anchor confirmed on Bitcoin, and "pending" otherwise.
+Under the hood, a Crew bot runs the Kyrbeis `verify` tool on each ledger every six hours and puts the result on a status page. One changed set of findings gives one alert, not one per run.
+
+Built for Kiroween 2026, as my entry for the Best Kiro Crew App bonus prize. It is a separate repo from the main Kyrbeis project, which is entered in the Skeleton Crew category.
+
+- **Repo:** https://github.com/alienx5499/kyrbeis-crew
+- **Main project:** https://github.com/alienx5499/Kyrbeis
+
+![Night Auditor status page in Kiro Crew: one Invoice Trail ledger, verdict "Ledger intact", 0 open findings and three green bars for the last three checks](https://github.com/user-attachments/assets/274a1eda-18d9-4b5e-8035-a7463439bad1)
+
+![Night Auditor status page after a row was changed in Postgres: verdict "1 of 1 ledgers changed without a record", the ledger marked "Changed without a record: seq 2", and the open incident note with the expected and actual leaf hashes, two digest mismatches and the anchor state](https://github.com/user-attachments/assets/e316d869-1bb1-4088-b43e-aa3220819b74)
+
+| At a glance |                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------- |
+| Runs in     | Kiro Crew 0.12.2 or later, on macOS or Linux                                                      |
+| Ships       | One bot (`kyrbeis-auditor`), one skill (`kyrbeis-audit`), a cron, a status backend and one page   |
+| Checks with | The `verify`, `prove` and `history` tools of the Kyrbeis MCP server                               |
+| Writes      | Nothing to any ledger. The bot is read-only and the app holds no token                            |
+| Alerts      | One per new set of findings, decided in tested backend code                                       |
+| Tests       | 66 passing: 34 Node tests, 27 UI tests and 5 installer tests                                      |
+
+## A live run
+
+I ran the app in Kiro Crew against a local Kyrbeis API with the Invoice Trail demo data: 11 revisions of GST invoices, two digests. I triggered the `kyrbeis-verify` cron three times and each run recorded the ledger as intact (first screenshot).
+
+Then I played the database admin. I changed one revision row straight in Postgres, outside the ledger: in invoice DEMO/003 (seq 2) the CGST amount went from 18000 to 81000. On the next run the bot reported `revision_altered` at seq 2 and a `digest_mismatch` for each of the two digests. It wrote the incident note in the second screenshot and the backend sent one alert. The run after that found the same set, so it was recorded with no second alert.
+
+## What the auditor checks
+
+- Every ledger listed in the app settings, through the `verify` tool of the Kyrbeis MCP server. Verify rebuilds each leaf from the stored bytes, recomputes the Merkle tree and compares it with every stored digest and anchor.
+- On a new finding it calls `prove` on the first finding and `history` on its document. The note names the ledger, the seq, the finding kind, the expected and actual values and the anchor state, in at most 4000 characters.
+- It says "once confirmed" only for an anchor confirmed on Bitcoin, and "pending" otherwise.
+- A run that could not finish every check (for example when a Bitcoin header source did not answer) is recorded with a note starting "incomplete". The page never shows it as intact.
+- The page keeps the last 48 checks per ledger as bars, newest on the left: green when intact, red on a finding.
 
 ## What it does not do
 
-- It does not prevent tampering. It reports a change after it happened, when verification finds a
-  mismatch.
-- It does not write to any ledger. The bot is read-only: it has no tool that appends, edits or
-  deletes a revision.
-- It needs no write token. There is no token in this app; the API URL is the only setting.
+- It does not prevent tampering. History in a Kyrbeis ledger cannot be changed without being detected, and this app does the detecting on a timer. It reports a change after it happened.
+- It does not write to any ledger. The bot is read-only: it has no tool that appends, edits or deletes a revision, and it never calls `record_fact`.
+- It needs no write token. There is no token in this app. The API URL is the only setting besides the ledger list.
+- It sees a change only at the next run, so with the default schedule a change can go unnoticed for up to six hours.
 
-## Install
+## Install in Kiro Crew
 
-1. Run the installer from the app folder. It downloads the prebuilt `kyrbeis-mcp` binary for your
-   system from the Kyrbeis GitHub release and checks its SHA-256 before installing it. It compiles
-   nothing and needs no Rust toolchain.
+1. Install the Kyrbeis MCP server. From the app folder, run:
 
-   ```
+   ```sh
    bash scripts/install.sh
    ```
 
+   It downloads the prebuilt `kyrbeis-mcp` binary for your system from the Kyrbeis GitHub release, checks its SHA-256 against `scripts/checksums.txt` and only then copies it to `~/.local/bin`. It compiles nothing and needs no Rust toolchain. Crew also runs it on install (`setup.onInstall`).
+
+   Until that release is published, build the server from the main repo instead (needs Rust):
+
+   ```sh
+   git clone https://github.com/alienx5499/Kyrbeis.git
+   cargo install --path Kyrbeis/skeleton/crates/kyrbeis-mcp
+   ```
+
+   Either way, `kyrbeis-mcp` must be on your `PATH`, because `app.json` starts it by that name.
+
 2. Install and enable the app on your Crew gateway from its local path:
 
+   ```sh
+   kirocrew app install ./kyrbeis-crew
+   kirocrew app enable kyrbeis-crew
    ```
-   curl -X POST http://localhost:5476/api/apps/install -H 'content-type: application/json' \
-     -d '{"source": "./kyrbeis-crew"}'
-   curl -X POST http://localhost:5476/api/apps/kyrbeis-crew/enable
+
+   These commands call the gateway routes `/api/apps/install` and `/api/apps/kyrbeis-crew/enable` on http://localhost:5476. A plain `curl` to the same routes needs a dashboard token (`kirocrew token`).
+
+3. Open **Night Auditor** in the Crew sidebar. Until a ledger is listed, the page says so.
+
+4. List the ledger ids to watch under `ledgers` in the app settings, and point `KYRBEIS_API_URL` at your Kyrbeis API (see [Settings](#settings)).
+
+5. The cron ships paused. Find its id, resume it and run it once now:
+
+   ```sh
+   kirocrew cron list
+   kirocrew cron resume <id>
+   kirocrew cron trigger <id>
    ```
 
-3. Point it at your Kyrbeis API: set `KYRBEIS_API_URL` in the `kyrbeis` MCP server entry of
-   `app.json` (default `http://localhost:8080`), list the ledgers to watch in the app settings
-   (`ledgers`), then resume the `kyrbeis-verify` cron. It ships paused, as the Crew docs advise for
-   a job that needs settings first.
+   When the run ends with no finding, the page shows "Ledger intact" (or "All N ledgers intact" when you watch several).
 
-## How the schedule works
+## Settings
 
-The `kyrbeis-verify` cron is an agent cron: each run starts the auditor bot, which gets the ledger
-list from the local backend (the backend reads the app settings), verifies each ledger and posts the
-result back. The only shell command the bot may run is `curl` to that loopback backend.
+- **API URL.** Set `KYRBEIS_API_URL` in the `kyrbeis` MCP server entry of `app.json` (default `http://localhost:8080`), then run `kirocrew app update kyrbeis-crew` so Crew passes the new value to the bot's MCP server.
+- **Ledgers.** List the ledger ids to watch under `ledgers` in the app settings. Crew keeps them in the app's `data/config.json`, and the backend serves the valid names to the bot. A name must match `^[a-z0-9][a-z0-9_-]{0,63}$`.
+- **Schedule.** The `kyrbeis-verify` cron ships paused, as the Crew docs advise for a job that needs settings first. Find its id with `kirocrew cron list` and start it with `kirocrew cron resume <id>`.
 
-- The default interval is 21600 seconds (six hours).
-- Each agent run spends model credits, because a model reads the tool output and writes the note. A
-  plain command cron would not, but it could not write the incident note, so this app accepts one
-  agent run per interval.
-- For a demo, set `every` to 3600 (one hour) in `app.json`. That runs six times as often and spends
-  six times the credits.
+## How a check runs
+
+`kyrbeis-verify` is an agent cron. Each run starts the `kyrbeis-auditor` bot with the `kyrbeis-audit` skill:
+
+1. The bot reads `data/backend.json` for the backend's loopback port and asks the backend for the ledger list. With an empty list it stops and calls nothing.
+2. For each ledger it calls `verify`. On findings it also calls `prove` and `history` and writes the incident note.
+3. It posts the result to the backend's `/result` route with `curl`. That is the only shell command it may run, and the allowed patterns accept only loopback ports in the 9000 range.
+4. The backend computes the finding hash, stores the result and answers `"notify": true` or `false`. The bot sends one message only when it is true.
+
+To run a check now instead of waiting, trigger the cron:
+
+```sh
+kirocrew cron trigger <id>
+```
+
+The default interval is 21600 seconds (six hours). Each agent run spends model credits, because a model reads the tool output and writes the note. A plain command cron would cost nothing, but it could not write the note, so I accept one agent run per interval. For a demo, set `every` to 3600 (one hour) in `app.json`: six times as many runs, and six times the credits.
 
 ## Alerts and the finding hash
 
-Each result with findings gets a finding hash: a SHA-256 over the findings, the same whatever their
-order. The backend computes it and decides whether to alert, in tested code rather than in the
-bot. It keeps the hash of the last alert per ledger. If the next run finds the same set,
-the result is recorded and no alert is sent; a new or changed set gets a new hash and one alert. A
-finding is announced once, not on every run.
+Each result with findings gets a finding hash: a SHA-256 over the findings that does not depend on their order. The backend computes it and makes the alert decision in tested code, not in the bot, and it ignores any hash the caller sends. It keeps the hash of the last alert per ledger. If the next run finds the same set, the result is recorded and no alert goes out. A new or changed set gets a new hash and one alert.
 
-A run that could not complete every check (for example when a Bitcoin header source did not answer)
-is recorded with the note "incomplete" and is never shown as intact.
+The backend listens on 127.0.0.1 only and uses Node built-ins only. It refuses a result that a web page could send: one with a browser `Origin` header or without a JSON content type. It keeps the newest 48 results per ledger in `<ledger>.results.json`, writes through a temp file and a rename, and sets a corrupt file aside instead of trusting it.
 
-## Screenshots
+## The bot and the skill
 
-Screenshot placeholders, filled after the first live run.
-
-![Screenshot placeholder: status page with one intact ledger](assets/screenshot-clean.png)
-
-![Screenshot placeholder: status page with a finding and its incident note](assets/screenshot-finding.png)
+- [`agents/kyrbeis-auditor.json`](agents/kyrbeis-auditor.json): the bot. Its tools are the app's `kyrbeis` MCP server, `fs_read` limited to `data/backend.json`, and `execute_bash` limited to two exact `curl` patterns. Its prompt holds the run book and the wording rules.
+- [`skills/kyrbeis-audit/SKILL.md`](skills/kyrbeis-audit/SKILL.md): the same steps as a Crew skill, with what to do when the backend is down (report it, call no ledger clean).
+- **Ask the auditor** on the status page opens a chat with the bot, so you can ask about a finding.
 
 ## How Kiro was used
 
-Built with Kiro from one spec, `.kiro/specs/night-auditor`: requirements first, then a design, then
-a task list. Every test was written first and seen failing before the code that makes it pass. The
-Kyrbeis steering files set the vocabulary (ledger, revision, digest, anchor) and the rule that
-claims stay honest. Kiro Crew runs the result: an agent cron, an app skill, the Kyrbeis MCP server,
-a backend process and a dashboard page.
+I built the app with Kiro from one spec, [`.kiro/specs/night-auditor`](.kiro/specs/night-auditor): requirements first, then a design, then a task list. I wrote each test first and saw it fail before writing the code that makes it pass. [`tests/FAILING_RUNS.md`](tests/FAILING_RUNS.md) records the first failing line of each. The backend and UI also have property tests with fast-check. The Kyrbeis steering files set the vocabulary (ledger, revision, digest, anchor) and the rule that claims stay honest.
+
+Kiro Crew runs the result: an agent cron, a bot, an app skill, the Kyrbeis MCP server from the main project, a backend process and a dashboard page.
+
+## Tests
+
+```sh
+pnpm install
+pnpm test
+bash tests/installer.test.sh
+node scripts/check-manifest.mjs app.json
+```
+
+`pnpm test` runs 34 Node tests (backend, manifest, content and docs) and 27 UI tests with Vitest. The installer script has 5 shell tests of its own. All 66 pass. The manifest check validates `app.json` against the Crew app reference.
 
 ## Layout
 
 - `app.json`: the app manifest.
-- `agents/`, `skills/`: the auditor bot and its audit skill.
-- `backend/`: the loopback-only status backend (Node built-ins only, no dependencies).
+- `agents/`, `skills/`: the bot and its skill.
+- `backend/`: the loopback status backend.
 - `ui/`: the status page (React, built to `ui/dist/index.mjs`).
-- `scripts/`: the installer and the manifest check.
+- `scripts/`: the installer, its checksums and the manifest check.
 - `tests/`: manifest, content, docs and installer tests.
 
-## Tests
+## Limits
 
-```
-pnpm install
-pnpm test
-node scripts/check-manifest.mjs app.json
-```
+- It finds a change at the next run, not when it happens.
+- It is as good as the Kyrbeis verify it calls. A well-formed row added after the newest digest looks like a normal write to verify, so this app cannot flag it either.
+- Until OpenTimestamps confirms a digest on Bitcoin, which takes a few hours, the note reports the anchor as pending.
+- Every run is an agent run and spends model credits.
+- The installer has prebuilt binaries for macOS and Linux on x86_64 and arm64 only.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [`LICENSE`](LICENSE).

@@ -26,8 +26,8 @@ test("the README gives the install steps, the schedule and its cost", () => {
   assert.match(readme, /finding hash/);
 });
 
-test("the README keeps screenshot placeholders and says how Kiro was used", () => {
-  assert.equal((readme.match(/!\[Screenshot placeholder/g) ?? []).length, 2);
+test("the README shows both status page screenshots and says how Kiro was used", () => {
+  assert.equal((readme.match(/!\[Night Auditor status page/g) ?? []).length, 2);
   assert.match(readme, /## How Kiro was used/);
 });
 

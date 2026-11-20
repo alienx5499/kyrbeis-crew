@@ -25,6 +25,7 @@ it("sums up the ledgers watched, the open findings and the last check", async ()
   expect(screen.getByTestId("stat-open").textContent).toContain("1");
   expect(screen.getByTestId("stat-open").getAttribute("data-tone")).toBe("red");
   expect(screen.getByTestId("stat-last").textContent).toContain("03:00");
+  expect(screen.getByTestId("verdict").textContent).toBe("1 of 2 ledgers changed without a record");
 });
 
 it("shows a long ledger id short, with the full id kept in the title", async () => {
@@ -50,6 +51,7 @@ it("says plainly when the status service does not answer", async () => {
     const { container } = await mount();
     await waitFor(() => expect(container.querySelector('[role="alert"]')).not.toBeNull());
     expect(container.textContent).toContain("did not answer");
+    expect(screen.getByTestId("verdict").textContent).toBe("Status unavailable");
   } finally {
     (api as { get: unknown }).get = real;
   }

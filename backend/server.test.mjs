@@ -13,9 +13,11 @@ test("result_round_trips", () =>
     const posted = sampleResult({ clean: false, incident_note: "seq 42 changed" });
     const [status, stored] = await request("POST", "/result", posted);
     assert.equal(status, 200);
-    assert.deepEqual(stored, posted);
+    const { notify, ...kept } = stored;
+    assert.equal(notify, true);
+    assert.deepEqual(kept, { ...posted, notified: true });
     const [, body] = await request("GET", "/status");
-    assert.deepEqual(body.ledgers.acme.latest, posted);
+    assert.deepEqual(body.ledgers.acme.latest, { ...posted, notified: true });
     assert.equal(body.ledgers.acme.latest_note, "seq 42 changed");
   }));
 
@@ -63,6 +65,52 @@ test("serves health, status and result, and 404 for anything else", () =>
     assert.equal(entry.results.length, 1);
   }));
 
+test("answers the paths the Crew proxy forwards (/api/{path})", () =>
+  withServer(async ({ request }) => {
+    // the gateway maps /apps/kyrbeis-crew/api/{path} to /api/{path} on the backend
+    assert.deepEqual((await request("GET", "/api/status"))[1], { ledgers: {} });
+    assert.equal((await request("POST", "/api/result", sampleResult()))[0], 200);
+    assert.equal((await request("GET", "/api/status"))[1].ledgers.acme.results.length, 1);
+  }));
+
+test("never touches a settings file that sits beside the results", () => {
+  // Crew keeps the app settings in data/config.json, the same folder as the results.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kyrbeis-crew-"));
+  const settings = path.join(dir, "config.json");
+  fs.writeFileSync(settings, '{"ledgers":["acme"]}');
+  const store = new Store(dir);
+  store.post(sampleResult());
+  new Store(dir);
+  assert.equal(fs.readFileSync(settings, "utf8"), '{"ledgers":["acme"]}');
+  assert.ok(fs.existsSync(path.join(dir, "acme.results.json")));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("lists the configured ledgers from the Crew settings file", () =>
+  withServer(async ({ request, dir }) => {
+    fs.writeFileSync(path.join(dir, "config.json"), '{"ledgers":["acme","Bad Name","b-2"]}');
+    // only valid ledger names are passed on
+    assert.deepEqual((await request("GET", "/api/ledgers"))[1], { ledgers: ["acme", "b-2"] });
+    fs.rmSync(path.join(dir, "config.json"));
+    assert.deepEqual((await request("GET", "/api/ledgers"))[1], { ledgers: [] });
+  }));
+
+test("the backend hashes the findings and says when to alert, once per new set", () =>
+  withServer(async ({ request }) => {
+    const finding = { kind: "revision_altered", seq: 42 };
+    const post = (summary) => {
+      const r = sampleResult({ clean: summary.length === 0, summary });
+      delete r.finding_hash;
+      return request("POST", "/api/result", r);
+    };
+    const [, first] = await post([finding]);
+    assert.equal(first.notify, true);
+    assert.match(first.finding_hash, /^[0-9a-f]{64}$/);
+    assert.equal((await post([finding]))[1].notify, false); // same set: recorded, no alert
+    assert.equal((await post([finding, { kind: "revision_missing", seq: 7 }]))[1].notify, true);
+    assert.equal((await post([]))[1].notify, false); // clean never alerts
+  }));
+
 test("binds loopback only", () =>
   withServer(async ({ server }) => {
     // proves C5.8
@@ -72,11 +120,11 @@ test("binds loopback only", () =>
 test("a corrupt ledger file is set aside, never trusted", () => {
   // proves C5.10
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kyrbeis-crew-"));
-  fs.writeFileSync(path.join(dir, "acme.json"), "{not json");
+  fs.writeFileSync(path.join(dir, "acme.results.json"), "{not json");
   const store = new Store(dir);
   assert.deepEqual(store.status(), { ledgers: {} });
-  const kept = fs.readdirSync(dir).filter((n) => n.startsWith("acme.json.bad-"));
+  const kept = fs.readdirSync(dir).filter((n) => n.startsWith("acme.results.json.bad-"));
   assert.deepEqual(kept.map((n) => fs.readFileSync(path.join(dir, n), "utf8")), ["{not json"]);
-  assert.equal(fs.existsSync(path.join(dir, "acme.json")), false);
+  assert.equal(fs.existsSync(path.join(dir, "acme.results.json")), false);
   fs.rmSync(dir, { recursive: true, force: true });
 });

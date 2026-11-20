@@ -2,7 +2,7 @@
 export const MAX_BODY = 16384;
 export const MAX_NOTE = 4000;
 const LEDGER_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
-const STRINGS = ["ledger", "checked_at", "finding_hash"];
+const STRINGS = ["ledger", "checked_at"];
 
 /** Carries the HTTP status to answer (400 or 413). */
 export class Rejected extends Error {
@@ -29,6 +29,9 @@ export function parseResult(raw) {
   }
   for (const field of STRINGS) {
     if (typeof body[field] !== "string") throw new Rejected(400, `${field} must be a string`);
+  }
+  if ("finding_hash" in body && typeof body.finding_hash !== "string") {
+    throw new Rejected(400, "finding_hash must be a string");
   }
   if (typeof body.clean !== "boolean") throw new Rejected(400, "clean must be a boolean");
   if (!Array.isArray(body.summary)) throw new Rejected(400, "summary must be a list");

@@ -36,6 +36,11 @@ export function makeServer(dataDir) {
     if (req.method === "GET" && url === "/status") return send(res, 200, store.status());
     if (req.method === "GET" && url === "/ledgers") return send(res, 200, { ledgers: configuredLedgers(dataDir) });
     if (req.method !== "POST" || url !== "/result") return send(res, 404, { error: "not found" });
+    // A web page can reach loopback too: browsers always send Origin, and a JSON type forces a preflight.
+    if (req.headers.origin !== undefined) return send(res, 403, { error: "browser requests refused" });
+    if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) {
+      return send(res, 415, { error: "content-type must be application/json" });
+    }
     const declared = Number(req.headers["content-length"] ?? "0");
     if (!Number.isInteger(declared) || declared < 0) return send(res, 400, { error: "bad Content-Length" });
     if (declared > MAX_BODY) {
@@ -53,7 +58,7 @@ export function makeServer(dataDir) {
         if (size > MAX_BODY) throw new Rejected(413, "body too large");
         // The hash and the alert decision are code, not the bot: one alert per new finding set.
         const body = parseResult(Buffer.concat(chunks));
-        const result = { ...body, finding_hash: body.finding_hash ?? findingHash(body.summary) };
+        const result = { ...body, finding_hash: findingHash(body.summary) };
         const notify = decide(result, store.lastNotified(result.ledger)) === "notify";
         send(res, 200, { ...store.post({ ...result, notified: notify }), notify });
       } catch (err) {

@@ -28,8 +28,8 @@ export async function withServer(fn) {
   const server = makeServer(dir);
   await new Promise((r) => server.listen(0, HOST, r));
   const base = `http://${HOST}:${server.address().port}`;
-  const request = async (method, url, body) => {
-    const init = { method };
+  const request = async (method, url, body, headers = { "content-type": "application/json" }) => {
+    const init = { method, headers };
     if (body !== undefined) init.body = typeof body === "string" ? body : JSON.stringify(body);
     const res = await fetch(base + url, init);
     return [res.status, await res.json()];

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { findingHash } from "./logic.mjs";
 import { Store } from "./store.mjs";
 import { sampleResult, snapshot, withServer } from "./support.mjs";
 
@@ -15,9 +16,10 @@ test("result_round_trips", () =>
     assert.equal(status, 200);
     const { notify, ...kept } = stored;
     assert.equal(notify, true);
-    assert.deepEqual(kept, { ...posted, notified: true });
+    const expected = { ...posted, finding_hash: findingHash(posted.summary), notified: true };
+    assert.deepEqual(kept, expected);
     const [, body] = await request("GET", "/status");
-    assert.deepEqual(body.ledgers.acme.latest, { ...posted, notified: true });
+    assert.deepEqual(body.ledgers.acme.latest, expected);
     assert.equal(body.ledgers.acme.latest_note, "seq 42 changed");
   }));
 
@@ -109,6 +111,25 @@ test("the backend hashes the findings and says when to alert, once per new set",
     assert.equal((await post([finding]))[1].notify, false); // same set: recorded, no alert
     assert.equal((await post([finding, { kind: "revision_missing", seq: 7 }]))[1].notify, true);
     assert.equal((await post([]))[1].notify, false); // clean never alerts
+  }));
+
+test("refuses results a web page could send: no JSON type, a browser Origin", () =>
+  withServer(async ({ request }) => {
+    const r = sampleResult();
+    assert.equal((await request("POST", "/api/result", r, { "content-type": "text/plain" }))[0], 415);
+    const origin = { "content-type": "application/json", origin: "https://evil.example" };
+    assert.equal((await request("POST", "/api/result", r, origin))[0], 403);
+    assert.deepEqual((await request("GET", "/api/status"))[1].ledgers, {});
+  }));
+
+test("ignores a finding hash sent by the caller", () =>
+  withServer(async ({ request }) => {
+    const summary = [{ kind: "revision_altered", seq: 42 }];
+    const [, first] = await request("POST", "/api/result", sampleResult({ clean: false, summary }));
+    const forged = sampleResult({ clean: false, summary, finding_hash: "a".repeat(64) });
+    const [, second] = await request("POST", "/api/result", forged);
+    assert.equal(second.finding_hash, first.finding_hash);
+    assert.equal(second.notify, false);
   }));
 
 test("binds loopback only", () =>

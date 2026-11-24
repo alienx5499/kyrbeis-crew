@@ -20,9 +20,9 @@ Built for Kiroween 2026, as my entry for the Best Kiro Crew App bonus prize. It 
 - **Repo:** https://github.com/alienx5499/kyrbeis-crew
 - **Main project:** https://github.com/alienx5499/Kyrbeis
 
-![Night Auditor status page in Kiro Crew: one Invoice Trail ledger, verdict "Ledger intact", 0 open findings and three green bars for the last three checks](https://github.com/user-attachments/assets/274a1eda-18d9-4b5e-8035-a7463439bad1)
+![Night Auditor status page in Kiro Crew: one Invoice Trail ledger, verdict "Ledger intact", 0 open findings and three green bars for the last three checks](https://github.com/user-attachments/assets/4fc78f44-8eab-4533-964e-d924269450d4)
 
-![Night Auditor status page after a row was changed in Postgres: verdict "1 of 1 ledgers changed without a record", the ledger marked "Changed without a record: seq 2", and the open incident note with the expected and actual leaf hashes, two digest mismatches and the anchor state](https://github.com/user-attachments/assets/e316d869-1bb1-4088-b43e-aa3220819b74)
+![Night Auditor status page after a row was changed in Postgres: verdict "1 of 1 ledgers changed without a record", the ledger marked "Changed without a record: seq 2", and the open incident note with the expected and actual leaf hashes, two digest mismatches and the anchor state](https://github.com/user-attachments/assets/00f8b5b8-fc2d-41a6-9cb1-171d2f486f5d)
 
 | At a glance |                                                                                                   |
 | ----------- | ------------------------------------------------------------------------------------------------- |

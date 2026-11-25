@@ -19,6 +19,9 @@ Built for Kiroween 2026, as my entry for the Best Kiro Crew App bonus prize. It 
 
 - **Repo:** https://github.com/alienx5499/kyrbeis-crew
 - **Main project:** https://github.com/alienx5499/Kyrbeis
+- **Video (under 3 minutes):** https://youtu.be/FoizhpcAelg ([Night Auditor at 2:42](https://youtu.be/FoizhpcAelg?t=162))
+
+https://github.com/user-attachments/assets/535b3bcc-6523-4b74-b0b3-3bdf0f82d12b
 
 ![Night Auditor status page in Kiro Crew: one Invoice Trail ledger, verdict "Ledger intact", 0 open findings and three green bars for the last three checks](https://github.com/user-attachments/assets/4fc78f44-8eab-4533-964e-d924269450d4)
 

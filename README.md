@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/2a126fac-1adf-4213-87c2-8128c0923a0f">
-    <img src="https://github.com/user-attachments/assets/652902bc-0535-4db7-a315-08615803b48a" alt="Kyrbeis Night Auditor logo: a stone pillar with three carved lines, a chisel and an amber wax seal on its capstone" width="140" height="202">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+    <img src="docs/images/logo-light.png" alt="Kyrbeis Night Auditor logo: a stone pillar with three carved lines, a chisel and an amber wax seal on its capstone" width="140" height="202">
   </picture>
   <br>
   Kyrbeis Night Auditor
@@ -23,9 +23,9 @@ Built for Kiroween 2026, as my entry for the Best Kiro Crew App bonus prize. It 
 
 https://github.com/user-attachments/assets/535b3bcc-6523-4b74-b0b3-3bdf0f82d12b
 
-![Night Auditor status page in Kiro Crew: one Invoice Trail ledger, verdict "Ledger intact", 0 open findings and three green bars for the last three checks](https://github.com/user-attachments/assets/4fc78f44-8eab-4533-964e-d924269450d4)
+![Night Auditor status page in Kiro Crew: one Invoice Trail ledger, verdict "Ledger intact", 0 open findings and three green bars for the last three checks](docs/images/night-auditor-clean.png)
 
-![Night Auditor status page after a row was changed in Postgres: verdict "1 of 1 ledgers changed without a record", the ledger marked "Changed without a record: seq 2", and the open incident note with the expected and actual leaf hashes, two digest mismatches and the anchor state](https://github.com/user-attachments/assets/00f8b5b8-fc2d-41a6-9cb1-171d2f486f5d)
+![Night Auditor status page after a row was changed in Postgres: verdict "1 of 1 ledgers changed without a record", the ledger marked "Changed without a record: seq 2", and the open incident note with the expected and actual leaf hashes, two digest mismatches and the anchor state](docs/images/night-auditor-finding.png)
 
 | At a glance |                                                                                                   |
 | ----------- | ------------------------------------------------------------------------------------------------- |

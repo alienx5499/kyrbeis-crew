@@ -17,12 +17,20 @@ export function LedgerCard({ name, status }: { name: string; status: LedgerStatu
           <span data-testid="ledger-id" title={name} className="font-mono text-sm text-text-strong">
             {shortId(name)}
           </span>
-          <span className={`flex items-center gap-1.5 text-sm ${state ? TONE_TEXT[tone] : "text-muted"}`}>
-            {tone === "amber" ? <span aria-hidden="true" className="h-3 w-[3px]" style={INCOMPLETE_STYLE} /> : null}
+          <span
+            className={`flex items-center gap-1.5 text-sm ${state ? TONE_TEXT[tone] : "text-muted"}`}
+          >
+            {tone === "amber" ? (
+              <span aria-hidden="true" className="h-3 w-[3px]" style={INCOMPLETE_STYLE} />
+            ) : null}
             {state ? state.text : "No check yet"}
           </span>
         </div>
-        <div className="flex items-center gap-px" role="img" aria-label={`Last ${STRIP_SIZE} checks, newest first`}>
+        <div
+          className="flex items-center gap-px"
+          role="img"
+          aria-label={`Last ${STRIP_SIZE} checks, newest first`}
+        >
           {stripCells(status.results).map((cell, i) => (
             <span
               key={i}
@@ -37,7 +45,9 @@ export function LedgerCard({ name, status }: { name: string; status: LedgerStatu
       </div>
       {status.latest_note ? (
         <details className="group text-sm">
-          <summary className="w-fit cursor-pointer select-none text-muted hover:text-text-strong">Show details</summary>
+          <summary className="w-fit cursor-pointer select-none text-muted hover:text-text-strong">
+            Show details
+          </summary>
           <p
             data-testid="incident-note"
             className="mt-2 max-w-3xl whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-text"

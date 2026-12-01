@@ -17,7 +17,10 @@ function stripCells(results) {
   const cells = [];
   for (let i = results.length - 1; i >= 0 && cells.length < STRIP_SIZE; i--) {
     const r = results[i];
-    cells.push({ kind: isIncomplete(r) ? "incomplete" : r.clean ? "clean" : "finding", checked_at: r.checked_at });
+    cells.push({
+      kind: isIncomplete(r) ? "incomplete" : r.clean ? "clean" : "finding",
+      checked_at: r.checked_at
+    });
   }
   while (cells.length < STRIP_SIZE) cells.push({ kind: "empty" });
   return cells;
@@ -47,22 +50,36 @@ function LedgerCard({ name, status }) {
     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-x-6 gap-y-2", children: [
       /* @__PURE__ */ jsxs("div", { className: "flex min-w-0 items-baseline gap-3", children: [
         /* @__PURE__ */ jsx("span", { "data-testid": "ledger-id", title: name, className: "font-mono text-sm text-text-strong", children: shortId(name) }),
-        /* @__PURE__ */ jsxs("span", { className: `flex items-center gap-1.5 text-sm ${state ? TONE_TEXT[tone] : "text-muted"}`, children: [
-          tone === "amber" ? /* @__PURE__ */ jsx("span", { "aria-hidden": "true", className: "h-3 w-[3px]", style: INCOMPLETE_STYLE }) : null,
-          state ? state.text : "No check yet"
-        ] })
+        /* @__PURE__ */ jsxs(
+          "span",
+          {
+            className: `flex items-center gap-1.5 text-sm ${state ? TONE_TEXT[tone] : "text-muted"}`,
+            children: [
+              tone === "amber" ? /* @__PURE__ */ jsx("span", { "aria-hidden": "true", className: "h-3 w-[3px]", style: INCOMPLETE_STYLE }) : null,
+              state ? state.text : "No check yet"
+            ]
+          }
+        )
       ] }),
-      /* @__PURE__ */ jsx("div", { className: "flex items-center gap-px", role: "img", "aria-label": `Last ${STRIP_SIZE} checks, newest first`, children: stripCells(status.results).map((cell, i) => /* @__PURE__ */ jsx(
-        "span",
+      /* @__PURE__ */ jsx(
+        "div",
         {
-          "data-testid": "strip-cell",
-          "data-kind": cell.kind,
-          title: cell.checked_at ?? "no check",
-          className: `h-4 w-[3px] ${cell.kind === "incomplete" ? "" : CELL_CLASS[cell.kind]}`,
-          style: cell.kind === "incomplete" ? INCOMPLETE_STYLE : void 0
-        },
-        i
-      )) })
+          className: "flex items-center gap-px",
+          role: "img",
+          "aria-label": `Last ${STRIP_SIZE} checks, newest first`,
+          children: stripCells(status.results).map((cell, i) => /* @__PURE__ */ jsx(
+            "span",
+            {
+              "data-testid": "strip-cell",
+              "data-kind": cell.kind,
+              title: cell.checked_at ?? "no check",
+              className: `h-4 w-[3px] ${cell.kind === "incomplete" ? "" : CELL_CLASS[cell.kind]}`,
+              style: cell.kind === "incomplete" ? INCOMPLETE_STYLE : void 0
+            },
+            i
+          ))
+        }
+      )
     ] }),
     status.latest_note ? /* @__PURE__ */ jsxs("details", { className: "group text-sm", children: [
       /* @__PURE__ */ jsx("summary", { className: "w-fit cursor-pointer select-none text-muted hover:text-text-strong", children: "Show details" }),
@@ -93,11 +110,19 @@ function Summary({ ledgers }) {
       " ",
       ledgers.length === 1 ? "ledger" : "ledgers"
     ] }),
-    /* @__PURE__ */ jsxs2("span", { "data-testid": "stat-open", "data-tone": open > 0 ? "red" : "green", className: open > 0 ? "text-danger" : void 0, children: [
-      open,
-      " open ",
-      open === 1 ? "finding" : "findings"
-    ] }),
+    /* @__PURE__ */ jsxs2(
+      "span",
+      {
+        "data-testid": "stat-open",
+        "data-tone": open > 0 ? "red" : "green",
+        className: open > 0 ? "text-danger" : void 0,
+        children: [
+          open,
+          " open ",
+          open === 1 ? "finding" : "findings"
+        ]
+      }
+    ),
     /* @__PURE__ */ jsxs2("span", { "data-testid": "stat-last", "data-tone": "neutral", children: [
       "Last check ",
       last
@@ -111,9 +136,11 @@ function verdict(ledgers) {
   const n = ledgers.length;
   if (latest.length === 0) return { tone: "neutral", text: "No ledger checked yet" };
   const changed = latest.filter((r) => !r.clean).length;
-  if (changed > 0) return { tone: "red", text: `${changed} of ${n} ledgers changed without a record` };
+  if (changed > 0)
+    return { tone: "red", text: `${changed} of ${n} ledgers changed without a record` };
   const unfinished = latest.filter(isIncomplete).length;
-  if (unfinished > 0) return { tone: "amber", text: `${unfinished} of ${n} checks could not finish` };
+  if (unfinished > 0)
+    return { tone: "amber", text: `${unfinished} of ${n} checks could not finish` };
   return { tone: "green", text: n === 1 ? "Ledger intact" : `All ${n} ledgers intact` };
 }
 
@@ -165,7 +192,14 @@ function StatusPage() {
         }
       )
     ] }),
-    failed ? /* @__PURE__ */ jsx2("p", { role: "alert", className: "rounded-md border border-danger/30 bg-danger/5 p-3 text-sm text-danger", children: "The status service did not answer. Check that the app is enabled, then reload." }) : null,
+    failed ? /* @__PURE__ */ jsx2(
+      "p",
+      {
+        role: "alert",
+        className: "rounded-md border border-danger/30 bg-danger/5 p-3 text-sm text-danger",
+        children: "The status service did not answer. Check that the app is enabled, then reload."
+      }
+    ) : null,
     status && entries.length === 0 ? /* @__PURE__ */ jsxs3("div", { className: "text-sm text-muted", children: [
       "No ledger has been checked yet. List the ledgers to watch in the app settings (",
       /* @__PURE__ */ jsx2("code", { className: "font-mono", children: "ledgers" }),
@@ -173,7 +207,14 @@ function StatusPage() {
     ] }) : null,
     entries.length > 0 ? /* @__PURE__ */ jsxs3("section", { className: "flex flex-col gap-2", children: [
       /* @__PURE__ */ jsx2(Summary, { ledgers }),
-      /* @__PURE__ */ jsx2("ul", { className: "divide-y divide-border border-b border-t-2 border-b-border", style: { borderTopColor: amber }, children: entries.map(([name, s]) => /* @__PURE__ */ jsx2(LedgerCard, { name, status: s }, name)) }),
+      /* @__PURE__ */ jsx2(
+        "ul",
+        {
+          className: "divide-y divide-border border-b border-t-2 border-b-border",
+          style: { borderTopColor: amber },
+          children: entries.map(([name, s]) => /* @__PURE__ */ jsx2(LedgerCard, { name, status: s }, name))
+        }
+      ),
       /* @__PURE__ */ jsxs3("p", { className: "text-xs text-muted", children: [
         "Bars: last ",
         STRIP_SIZE,

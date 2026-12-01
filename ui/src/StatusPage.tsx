@@ -2,8 +2,8 @@ import { useAppApi, useChatLauncher, useNavBadge } from "@kirocrew/app-sdk";
 import { useEffect, useState } from "react";
 import { LedgerCard } from "./LedgerCard";
 import logo from "./logo.png";
-import { STRIP_SIZE } from "./stripCells";
 import { Summary } from "./Summary";
+import { STRIP_SIZE } from "./stripCells";
 import { amber } from "./theme";
 import { TONE_TEXT } from "./tone";
 import type { StatusBody } from "./types";
@@ -67,7 +67,10 @@ export default function StatusPage() {
         </button>
       </header>
       {failed ? (
-        <p role="alert" className="rounded-md border border-danger/30 bg-danger/5 p-3 text-sm text-danger">
+        <p
+          role="alert"
+          className="rounded-md border border-danger/30 bg-danger/5 p-3 text-sm text-danger"
+        >
           The status service did not answer. Check that the app is enabled, then reload.
         </p>
       ) : null}
@@ -80,13 +83,17 @@ export default function StatusPage() {
       {entries.length > 0 ? (
         <section className="flex flex-col gap-2">
           <Summary ledgers={ledgers} />
-          <ul className="divide-y divide-border border-b border-t-2 border-b-border" style={{ borderTopColor: amber }}>
+          <ul
+            className="divide-y divide-border border-b border-t-2 border-b-border"
+            style={{ borderTopColor: amber }}
+          >
             {entries.map(([name, s]) => (
               <LedgerCard key={name} name={name} status={s} />
             ))}
           </ul>
           <p className="text-xs text-muted">
-            Bars: last {STRIP_SIZE} checks, newest on the left. Kyrbeis finds a changed row on the next check. Read-only.
+            Bars: last {STRIP_SIZE} checks, newest on the left. Kyrbeis finds a changed row on the
+            next check. Read-only.
           </p>
         </section>
       ) : null}

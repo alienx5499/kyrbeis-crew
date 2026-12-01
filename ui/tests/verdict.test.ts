@@ -1,12 +1,16 @@
 // The page verdict and the honest card state for a run that could not finish.
 import { expect, it } from "vitest";
 import { cardState } from "../src/cardState";
-import { verdict } from "../src/verdict";
 import type { LedgerStatus } from "../src/types";
+import { verdict } from "../src/verdict";
 import { cleanResult, findingResult, statusBody } from "./support/fixtures";
 
-const ledgers = (results: Parameters<typeof statusBody>[0]) => Object.values(statusBody(results).ledgers) as LedgerStatus[];
-const incomplete = (ledger: string) => ({ ...cleanResult(ledger), incident_note: "incomplete: header source down" });
+const ledgers = (results: Parameters<typeof statusBody>[0]) =>
+  Object.values(statusBody(results).ledgers) as LedgerStatus[];
+const incomplete = (ledger: string) => ({
+  ...cleanResult(ledger),
+  incident_note: "incomplete: header source down",
+});
 
 it("says no ledger was checked yet", () => {
   expect(verdict([])).toEqual({ tone: "neutral", text: "No ledger checked yet" });
@@ -14,7 +18,10 @@ it("says no ledger was checked yet", () => {
 
 it("calls every ledger intact only when every latest check is clean and complete", () => {
   expect(verdict(ledgers([cleanResult("a")]))).toEqual({ tone: "green", text: "Ledger intact" });
-  expect(verdict(ledgers([cleanResult("a"), cleanResult("b")]))).toEqual({ tone: "green", text: "All 2 ledgers intact" });
+  expect(verdict(ledgers([cleanResult("a"), cleanResult("b")]))).toEqual({
+    tone: "green",
+    text: "All 2 ledgers intact",
+  });
 });
 
 it("puts a finding ahead of an incomplete check", () => {
@@ -32,5 +39,9 @@ it("never calls an incomplete check intact", () => {
 
 it("marks an incomplete check in the strip, not as clean", async () => {
   const { stripCells } = await import("../src/stripCells");
-  expect(stripCells([cleanResult("a"), incomplete("a")]).slice(0, 2).map((c) => c.kind)).toEqual(["incomplete", "clean"]);
+  expect(
+    stripCells([cleanResult("a"), incomplete("a")])
+      .slice(0, 2)
+      .map((c) => c.kind),
+  ).toEqual(["incomplete", "clean"]);
 });

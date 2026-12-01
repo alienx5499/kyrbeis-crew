@@ -12,7 +12,9 @@ const app = () => JSON.parse(fs.readFileSync(path.join(ROOT, "app.json"), "utf8"
 
 test("the real manifest is clean, through the function and the command line", () => {
   assert.deepEqual(checkManifest(app(), ROOT), []);
-  const run = spawnSync(process.execPath, ["scripts/check-manifest.mjs", "app.json"], { cwd: ROOT });
+  const run = spawnSync(process.execPath, ["scripts/check-manifest.mjs", "app.json"], {
+    cwd: ROOT,
+  });
   assert.equal(run.status, 0, String(run.stdout));
 });
 
@@ -38,9 +40,18 @@ test("rejects a missing path, a path outside the app and a bad version", () => {
 test("checks crons, pages and the backend type against the reference", () => {
   const m = app();
   const cron = { ...m.crons[0], cron_expr: "0 * * * *" };
-  assert.match(checkManifest({ ...m, crons: [cron] }, ROOT).join(), /exactly one of every, cron_expr/);
-  assert.match(checkManifest({ ...m, ui: { pages: [{ route: "/x" }] } }, ROOT).join(), /route and label/);
-  assert.match(checkManifest({ ...m, backend: { ...m.backend, type: "deno" } }, ROOT).join(), /backend.type/);
+  assert.match(
+    checkManifest({ ...m, crons: [cron] }, ROOT).join(),
+    /exactly one of every, cron_expr/,
+  );
+  assert.match(
+    checkManifest({ ...m, ui: { pages: [{ route: "/x" }] } }, ROOT).join(),
+    /route and label/,
+  );
+  assert.match(
+    checkManifest({ ...m, backend: { ...m.backend, type: "deno" } }, ROOT).join(),
+    /backend.type/,
+  );
 });
 
 test("the check never changes the manifest", () => {

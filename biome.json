@@ -1,0 +1,51 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "vcs": { "enabled": false },
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!ui/dist",
+      "!**/data",
+      "!**/.next",
+      "!**/.vercel",
+      "!**/target",
+      "!**/next-env.d.ts",
+      "!**/*.tsbuildinfo",
+      "!**/.env*",
+      "!skeleton/vectors",
+      "!skeleton/fixtures/api",
+      "!**/*.md",
+      "!**/public",
+      "!**/verify.html",
+      "!.kiro/specs/**/tasks.meta.json",
+      "!.kiro/workflows/tamper-hunt/*.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noArrayIndexKey": "off"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": { "source": { "organizeImports": "on" } }
+  }
+}

@@ -17,7 +17,10 @@ test("the manifest names the app, its bot, its skill and a read-only MCP server"
   assert.deepEqual(app.agents, ["agents/kyrbeis-auditor.json"]);
   assert.deepEqual(app.skills, ["skills/kyrbeis-audit"]);
   assert.deepEqual(Object.keys(app.mcpServers.kyrbeis.env), ["KYRBEIS_API_URL"]);
-  assert.doesNotMatch(read("app.json"), /"[A-Za-z_]*(TOKEN|Token|token|SECRET|secret|PASSWORD|password)[A-Za-z_]*"\s*:/);
+  assert.doesNotMatch(
+    read("app.json"),
+    /"[A-Za-z_]*(TOKEN|Token|token|SECRET|secret|PASSWORD|password)[A-Za-z_]*"\s*:/,
+  );
   assert.deepEqual(Object.keys(app.permissions).sort(), ["api", "cron"]);
 });
 
@@ -60,7 +63,11 @@ test("the bot is read-only and keeps the wording rules", () => {
   const ok = (cmd) => allowed.some((r) => r.test(cmd));
   assert.ok(ok("curl -s http://127.0.0.1:9100/ledgers"));
   assert.ok(ok("curl -s http://127.0.0.1:9100/status"));
-  assert.ok(ok(`curl -s -X POST -H 'content-type: application/json' -d '{"ledger":"a","clean":true}' http://127.0.0.1:9100/result`));
+  assert.ok(
+    ok(
+      `curl -s -X POST -H 'content-type: application/json' -d '{"ledger":"a","clean":true}' http://127.0.0.1:9100/result`,
+    ),
+  );
   for (const bad of [
     "rm -rf /",
     "curl -s https://evil.example/x",
@@ -82,7 +89,8 @@ test("the bot is read-only and keeps the wording rules", () => {
 
 test("the skill and the run book find the backend on loopback and stop when no ledger is set", () => {
   assert.match(skill, /^---\nname: kyrbeis-audit\n/);
-  for (const t of ["ledger", "tamper", "verify", "invoice", "audit"]) assert.match(skill, new RegExp(`- ${t}\\n`));
+  for (const t of ["ledger", "tamper", "verify", "invoice", "audit"])
+    assert.match(skill, new RegExp(`- ${t}\\n`));
   for (const text of [skill, bot.prompt]) {
     assert.match(text, /data\/backend\.json/);
     assert.match(text, /\/ledgers/);

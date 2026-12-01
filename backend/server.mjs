@@ -12,7 +12,10 @@ const HOST = "127.0.0.1";
 
 function send(res, code, body) {
   const data = JSON.stringify(body);
-  res.writeHead(code, { "content-type": "application/json", "content-length": Buffer.byteLength(data) });
+  res.writeHead(code, {
+    "content-type": "application/json",
+    "content-length": Buffer.byteLength(data),
+  });
   res.end(data);
 }
 
@@ -34,15 +37,18 @@ export function makeServer(dataDir) {
     const url = (req.url ?? "").replace(/^\/api(?=\/)/, "");
     if (req.method === "GET" && url === "/health") return send(res, 200, { ok: true });
     if (req.method === "GET" && url === "/status") return send(res, 200, store.status());
-    if (req.method === "GET" && url === "/ledgers") return send(res, 200, { ledgers: configuredLedgers(dataDir) });
+    if (req.method === "GET" && url === "/ledgers")
+      return send(res, 200, { ledgers: configuredLedgers(dataDir) });
     if (req.method !== "POST" || url !== "/result") return send(res, 404, { error: "not found" });
     // A web page can reach loopback too: browsers always send Origin, and a JSON type forces a preflight.
-    if (req.headers.origin !== undefined) return send(res, 403, { error: "browser requests refused" });
+    if (req.headers.origin !== undefined)
+      return send(res, 403, { error: "browser requests refused" });
     if (!/^application\/json\b/i.test(req.headers["content-type"] ?? "")) {
       return send(res, 415, { error: "content-type must be application/json" });
     }
     const declared = Number(req.headers["content-length"] ?? "0");
-    if (!Number.isInteger(declared) || declared < 0) return send(res, 400, { error: "bad Content-Length" });
+    if (!Number.isInteger(declared) || declared < 0)
+      return send(res, 400, { error: "bad Content-Length" });
     if (declared > MAX_BODY) {
       req.resume();
       return send(res, 413, { error: "body too large" });
@@ -78,6 +84,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const dataDir = process.env.KYRBEIS_CREW_DATA ?? "data";
   const server = makeServer(dataDir);
   server.listen(port, HOST, () => {
-    fs.writeFileSync(path.join(dataDir, "backend.json"), JSON.stringify({ port: server.address().port }));
+    fs.writeFileSync(
+      path.join(dataDir, "backend.json"),
+      JSON.stringify({ port: server.address().port }),
+    );
   });
 }

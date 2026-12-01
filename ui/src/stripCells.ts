@@ -10,7 +10,10 @@ export function stripCells(results: CheckResult[]): Cell[] {
   const cells: Cell[] = [];
   for (let i = results.length - 1; i >= 0 && cells.length < STRIP_SIZE; i--) {
     const r = results[i] as CheckResult;
-    cells.push({ kind: isIncomplete(r) ? "incomplete" : r.clean ? "clean" : "finding", checked_at: r.checked_at });
+    cells.push({
+      kind: isIncomplete(r) ? "incomplete" : r.clean ? "clean" : "finding",
+      checked_at: r.checked_at,
+    });
   }
   while (cells.length < STRIP_SIZE) cells.push({ kind: "empty" });
   return cells;

@@ -6,12 +6,7 @@
   "author": "alienx5499",
   "license": "MIT",
   "minKiroCrewVersion": "0.12.2",
-  "tags": [
-    "ledger",
-    "audit",
-    "tamper-evidence",
-    "verification"
-  ],
+  "tags": ["ledger", "audit", "tamper-evidence", "verification"],
   "repo": "kyrbeis-crew",
   "iconPath": "assets/icon.png",
   "highlights": [
@@ -20,17 +15,10 @@
     "Read-only: it holds no write token"
   ],
   "platform": {
-    "os": [
-      "macos",
-      "linux"
-    ]
+    "os": ["macos", "linux"]
   },
-  "agents": [
-    "agents/kyrbeis-auditor.json"
-  ],
-  "skills": [
-    "skills/kyrbeis-audit"
-  ],
+  "agents": ["agents/kyrbeis-auditor.json"],
+  "skills": ["skills/kyrbeis-audit"],
   "mcpServers": {
     "kyrbeis": {
       "command": "kyrbeis-mcp",
@@ -41,10 +29,7 @@
     }
   },
   "permissions": {
-    "api": [
-      "/api/apps/kyrbeis-crew",
-      "/apps/kyrbeis-crew/api"
-    ],
+    "api": ["/api/apps/kyrbeis-crew", "/apps/kyrbeis-crew/api"],
     "cron": true
   },
   "crons": [

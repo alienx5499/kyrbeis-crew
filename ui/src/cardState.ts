@@ -4,7 +4,8 @@ export type Tone = "green" | "amber" | "red";
 export type CardState = { tone: Tone; text: string };
 
 /** A clean result whose note starts "incomplete" had checks that could not run: never intact. */
-export const isIncomplete = (result: CheckResult) => result.clean && (result.incident_note ?? "").startsWith("incomplete");
+export const isIncomplete = (result: CheckResult) =>
+  result.clean && (result.incident_note ?? "").startsWith("incomplete");
 
 /** Card tone and text for a ledger's latest result. The time is the UTC HH:MM of checked_at. */
 export function cardState(result: CheckResult): CardState {

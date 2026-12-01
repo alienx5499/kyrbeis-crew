@@ -27,8 +27,14 @@ test("oversized_result_rejected", () =>
   withServer(async ({ request, dir }) => {
     // proves C5.6
     const before = snapshot(dir);
-    assert.equal((await request("POST", "/result", sampleResult({ incident_note: "x".repeat(17000) })))[0], 413);
-    assert.equal((await request("POST", "/result", sampleResult({ incident_note: "y".repeat(4001) })))[0], 413);
+    assert.equal(
+      (await request("POST", "/result", sampleResult({ incident_note: "x".repeat(17000) })))[0],
+      413,
+    );
+    assert.equal(
+      (await request("POST", "/result", sampleResult({ incident_note: "y".repeat(4001) })))[0],
+      413,
+    );
     assert.deepEqual(snapshot(dir), before);
   }));
 
@@ -37,7 +43,11 @@ test("bad_ledger_name_rejected", () =>
     // proves C5.5
     const before = snapshot(dir);
     for (const name of ["", "Acme", "../etc", "-lead", "a".repeat(65), "has space"]) {
-      assert.equal((await request("POST", "/result", sampleResult({ ledger: name })))[0], 400, name);
+      assert.equal(
+        (await request("POST", "/result", sampleResult({ ledger: name })))[0],
+        400,
+        name,
+      );
     }
     assert.deepEqual(snapshot(dir), before);
   }));
@@ -62,7 +72,12 @@ test("serves health, status and result, and 404 for anything else", () =>
     assert.equal((await request("POST", "/result", sampleResult()))[0], 200);
     assert.equal((await request("GET", "/nope"))[0], 404);
     const entry = (await request("GET", "/status"))[1].ledgers.acme;
-    assert.deepEqual(Object.keys(entry).sort(), ["last_notified_hash", "latest", "latest_note", "results"]);
+    assert.deepEqual(Object.keys(entry).sort(), [
+      "last_notified_hash",
+      "latest",
+      "latest_note",
+      "results",
+    ]);
     assert.equal(entry.last_notified_hash, null);
     assert.equal(entry.results.length, 1);
   }));
@@ -116,7 +131,10 @@ test("the backend hashes the findings and says when to alert, once per new set",
 test("refuses results a web page could send: no JSON type, a browser Origin", () =>
   withServer(async ({ request }) => {
     const r = sampleResult();
-    assert.equal((await request("POST", "/api/result", r, { "content-type": "text/plain" }))[0], 415);
+    assert.equal(
+      (await request("POST", "/api/result", r, { "content-type": "text/plain" }))[0],
+      415,
+    );
     const origin = { "content-type": "application/json", origin: "https://evil.example" };
     assert.equal((await request("POST", "/api/result", r, origin))[0], 403);
     assert.deepEqual((await request("GET", "/api/status"))[1].ledgers, {});
@@ -145,7 +163,10 @@ test("a corrupt ledger file is set aside, never trusted", () => {
   const store = new Store(dir);
   assert.deepEqual(store.status(), { ledgers: {} });
   const kept = fs.readdirSync(dir).filter((n) => n.startsWith("acme.results.json.bad-"));
-  assert.deepEqual(kept.map((n) => fs.readFileSync(path.join(dir, n), "utf8")), ["{not json"]);
+  assert.deepEqual(
+    kept.map((n) => fs.readFileSync(path.join(dir, n), "utf8")),
+    ["{not json"],
+  );
   assert.equal(fs.existsSync(path.join(dir, "acme.results.json")), false);
   fs.rmSync(dir, { recursive: true, force: true });
 });

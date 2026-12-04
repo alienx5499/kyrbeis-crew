@@ -65,9 +65,9 @@ Then I played the database admin. I changed one revision row straight in Postgre
    bash scripts/install.sh
    ```
 
-   It downloads the prebuilt `kyrbeis-mcp` binary for your system from the Kyrbeis GitHub release, checks its SHA-256 against `scripts/checksums.txt` and only then copies it to `~/.local/bin`. It compiles nothing and needs no Rust toolchain. Crew also runs it on install (`setup.onInstall`).
+   It downloads the prebuilt `kyrbeis-mcp` binary for your system from the [Kyrbeis v1.0.0 release](https://github.com/alienx5499/Kyrbeis/releases/tag/v1.0.0), checks its SHA-256 against `scripts/checksums.txt` and only then copies it to `~/.local/bin`. It compiles nothing and needs no Rust toolchain. Crew also runs it on install (`setup.onInstall`).
 
-   Until that release is published, build the server from the main repo instead (needs Rust):
+   On Linux, where the release has no binary yet, build the server from the main repo instead (needs Rust):
 
    ```sh
    git clone https://github.com/alienx5499/Kyrbeis.git
@@ -166,7 +166,7 @@ node scripts/check-manifest.mjs app.json
 - It is as good as the Kyrbeis verify it calls. A well-formed row added after the newest digest looks like a normal write to verify, so this app cannot flag it either.
 - Until OpenTimestamps confirms a digest on Bitcoin, which takes a few hours, the note reports the anchor as pending.
 - Every run is an agent run and spends model credits.
-- The installer has prebuilt binaries for macOS and Linux on x86_64 and arm64 only.
+- The release has prebuilt binaries for macOS only (arm64 and x86_64). On Linux, build the server from source.
 
 ## License
 
